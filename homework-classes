@@ -1,0 +1,156 @@
+# Задача 1: Карточка товара
+class Product:
+    def __init__(self, name):
+        self.name = name
+        self.__price = 0
+
+    def set_price(self, price):
+        if price > 0:
+            self.__price = price
+        else:
+            print("Ошибка: цена должна быть больше 0")
+
+    def get_price(self):
+        return self.__price
+
+# Задача 2: Проверка температуры пациента
+class Patient:
+    def __init__(self, name):
+        self.__name = name
+        self.__temperature = 36.6
+
+    def set_temperature(self, temp):
+        if 35.0 <= temp <= 42.0:
+            self.__temperature = temp
+        else:
+            print("Некорректная температура")
+
+    def get_health_status(self):
+        if self.__temperature <= 37.0:
+            return "Здоров"
+        else:
+            return "Болен"
+
+# Задача 3: Прямоугольник
+class Rectangle:
+    def __init__(self, width, height):
+        self.set_width(width)
+        self.set_height(height)
+
+    def get_width(self):
+        return self.__width
+
+    def get_height(self):
+        return self.__height
+
+    def set_width(self, width):
+        if width > 0:
+            self.__width = width
+        else:
+            print("Ошибка: ширина должна быть больше 0")
+
+    def set_height(self, height):
+        if height > 0:
+            self.__height = height
+        else:
+            print("Ошибка: высота должна быть больше 0")
+
+    def get_area(self):
+        return self.__width * self.__height
+
+# Задача 4: Сотрудник
+class Employee:
+    def __init__(self, name, salary, position):
+        self.__name = name
+        self.set_salary(salary)
+        self.set_position(position)
+
+    def get_name(self):
+        return self.__name
+
+    def get_salary(self):
+        return self.__salary
+
+    def get_position(self):
+        return self.__position
+
+    def set_salary(self, salary):
+        if 10000 <= salary <= 500000:
+            self.__salary = salary
+        else:
+            print("Ошибка: зарплата должна быть от 10000 до 500000")
+
+    def set_position(self, position):
+        valid_positions = ["Junior", "Middle", "Senior"]
+        if position in valid_positions:
+            self.__position = position
+        else:
+            print('Ошибка: должность должна быть "Junior", "Middle" или "Senior"')
+
+    def get_tax(self):
+        return int(self.__salary * 0.13)
+
+# Задача 5: Круг
+class Circle:
+    def __init__(self, radius):
+        self.set_radius(radius)
+
+    def get_radius(self):
+        return self.__radius
+
+    def set_radius(self, radius):
+        if radius > 0:
+            self.__radius = radius
+        else:
+            print("Ошибка: радиус должен быть больше 0")
+
+    def get_diameter(self):
+        return self.__radius * 2
+
+    def get_area(self):
+        return 3.14 * self.__radius ** 2
+
+    def get_circumference(self):
+        return 2 * 3.14 * self.__radius
+
+
+print("=== ЗАДАЧА 1: Product ===")
+product = Product("Ноутбук")
+product.set_price(-100)
+product.set_price(50000)
+print(f"Цена: {product.get_price()}\n")
+
+print("=== ЗАДАЧА 2: Patient ===")
+patient = Patient("Иван Иванов")
+patient.set_temperature(36.6)
+print(patient.get_health_status())
+patient.set_temperature(38.5)
+print(patient.get_health_status())
+patient.set_temperature(50.0)
+print()
+
+print("=== ЗАДАЧА 3: Rectangle ===")
+rect = Rectangle(10, 20)
+print(f"Площадь: {rect.get_area()}")
+rect.set_width(-5)
+rect.set_width(15)
+print(f"Новая площадь: {rect.get_area()}\n")
+
+print("=== ЗАДАЧА 4: Employee ===")
+employee = Employee("Иван Петров", 100000, "Middle")
+print(f"Налог: {employee.get_tax()}")
+employee.set_salary(5000)
+employee.set_position("Intern")
+employee.set_position("Senior")
+print(f"Налог Senior: {employee.get_tax()}\n")
+
+print("=== ЗАДАЧА 5: Circle ===")
+circle = Circle(5)
+print(f"Диаметр: {circle.get_diameter()}")
+print(f"Площадь: {circle.get_area():.2f}")
+print(f"Окружность: {circle.get_circumference():.2f}")
+circle.set_radius(10)
+print(f"\nНовый радиус 10:")
+print(f"Диаметр: {circle.get_diameter()}")
+print(f"Площадь: {circle.get_area():.2f}")
+print(f"Окружность: {circle.get_circumference():.2f}")
